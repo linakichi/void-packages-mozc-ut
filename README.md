@@ -117,21 +117,51 @@ sudo xbps-install --repository=hostdir/binpkgs \
 - ビルドに成功したことを確認してからインストールしてください。
 - Mozc-UTは通常のMozcパッケージと競合します。既存パッケージを削除してからインストールしてください。
 
-## Dictionary sources
+## 辞書の選択
 
-現在の`template`で統合されるUT辞書ソースは以下のとおりです。
+Mozc-UTに統合する辞書は、`srcpkgs/mozc-ut/files/dictionaries.conf` で選択できます。
 
-| 辞書ソース | 内容 |
-|---|---|
-| jawiki | Wikipedia日本語版由来の辞書 |
-| neologd | mecab-ipadic-neologd |
-| personal | 人名辞書 |
-| place | 地名辞書 |
-| sudachi | Sudachi辞書 |
+各辞書の設定値を `true` または `false` に変更してください。
 
-各辞書の取得元、使用バージョン、ライセンスなどの詳細は`NOTICE.md`を参照してください。
+- `true`: 辞書を有効にする
+- `false`: 辞書を無効にする
 
-辞書構成は今後の更新によって変更される場合があります。
+例えば、jawikiとneologdを無効にする場合は次のように設定します。
+
+```ini
+jawiki=false
+neologd=false
+personal_names=true
+place_names=true
+sudachidict=true
+edict2=true
+alt_cannadic=false
+skk_jisyo=false
+```
+
+設定を変更した後、`void-packages` のルートディレクトリでビルドしてください。
+
+```bash
+./xbps-src pkg mozc-ut
+```
+少なくとも1つの辞書を有効にしてください。
+
+## 辞書ソース
+
+現在対応している辞書ソースは以下の8種類です。
+
+| 設定名 | 辞書ソース |
+| --- | --- |
+| `jawiki` | Wikipedia日本語版由来の辞書 |
+| `neologd` | mecab-ipadic-neologd |
+| `personal_names` | 人名辞書 |
+| `place_names` | 地名辞書 |
+| `sudachidict` | Sudachi辞書 |
+| `edict2` | EDICT2 |
+| `alt_cannadic` | ALT-CANNADIC |
+| `skk_jisyo` | SKK-JISYO |
+
+各辞書の取得元、使用バージョン、ライセンスなどの詳細は `NOTICE.md` を参照してください。
 
 ## メンテナンスポリシー
 
@@ -183,3 +213,9 @@ git -C srcpkgs/mozc-ut pull
 本プロジェクトでは、異なるライセンスで提供されるコードおよび辞書データを扱います。
 
 各ファイル・データのライセンスと著作権表示を尊重してください。詳細は`NOTICE.md`および`LICENSES/`を参照してください。
+
+## 変更履歴
+
+### 2026-11-21
+- 対応辞書を8種類に拡張
+- `dictionaries.conf` による辞書の有効・無効設定に対応

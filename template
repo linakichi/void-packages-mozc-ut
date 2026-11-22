@@ -29,19 +29,25 @@ distfiles="
  https://github.com/utuhiro78/mozcdic-ut-place-names/archive/98cf8e9d7731695a52e5bc72ed633933c71d1913.tar.gz>place-98cf8e9d7731695a52e5bc72ed633933c71d1913.tar.gz
  https://github.com/utuhiro78/mozcdic-ut-sudachidict/archive/13129ddebe1cb8eabb63feccbe157adec4e1de01.tar.gz>sudachi-13129ddebe1cb8eabb63feccbe157adec4e1de01.tar.gz
  https://download.wikimedia.org/jawiki/20261001/jawiki-20261001-pages-articles-multistream-index.txt.bz2
+ https://github.com/utuhiro78/mozcdic-ut-alt-cannadic/archive/e7230d7f6d9b72cb656a1eb23d2ccdb7c70d141f.tar.gz>alt-cannadic-e7230d7f6d9b72cb656a1eb23d2ccdb7c70d141f.tar.gz
+https://github.com/utuhiro78/mozcdic-ut-edict2/archive/8fe8f7918baf513c3d7e243807dfcda2d5c30139.tar.gz>edict2-8fe8f7918baf513c3d7e243807dfcda2d5c30139.tar.gz
+https://github.com/utuhiro78/mozcdic-ut-skk-jisyo/archive/7c02e535bd6d999a715a53b58c3366f2401bfb7f.tar.gz>skk-jisyo-7c02e535bd6d999a715a53b58c3366f2401bfb7f.tar.gz
 "
 
 checksum="
-4dd30982239184b2dc4f4d92a2ae0009e72120830570bb39298d9fad876e6685
-7262daa7c1711406248c10f41026d685e88223bc92817d16fb93c19adb57f669
-d0e3a75876a81e1536028bb9cf9181382b198da4cc6fa6aef86879ef629ac807
-0b6efee0eebac2c1a8eeea333278aa40fcef7846bba9a379962c6e567e7e3dc1
-45f5a873c73a222c0276d8b9fad166db984d53631e5bbf461ff9c26299efde24
-5b44be4aed143857a4a5b21b246c2feb769a9b4781c38bbf1e3a3e1508688251
-9f42cfbc977c6c1ed0d2ead57a9c6edbb45d811f638ce7e2bf64768e12ca72e3
-33743ec905601a961284406e96717be663b98a83e8f36cb55f19a387ffb354a2
-310e6ee9933e08cdeab6d3f41d079ad69268958f7cab01785878d9fb28a7f9aa
-8a040564302dc0ba57160172abef3d4f69cc7ca36ea67b6439959d441cd037e7
+ 4dd30982239184b2dc4f4d92a2ae0009e72120830570bb39298d9fad876e6685
+ 7262daa7c1711406248c10f41026d685e88223bc92817d16fb93c19adb57f669
+ d0e3a75876a81e1536028bb9cf9181382b198da4cc6fa6aef86879ef629ac807
+ 0b6efee0eebac2c1a8eeea333278aa40fcef7846bba9a379962c6e567e7e3dc1
+ 45f5a873c73a222c0276d8b9fad166db984d53631e5bbf461ff9c26299efde24
+ 5b44be4aed143857a4a5b21b246c2feb769a9b4781c38bbf1e3a3e1508688251
+ 9f42cfbc977c6c1ed0d2ead57a9c6edbb45d811f638ce7e2bf64768e12ca72e3
+ 33743ec905601a961284406e96717be663b98a83e8f36cb55f19a387ffb354a2
+ 310e6ee9933e08cdeab6d3f41d079ad69268958f7cab01785878d9fb28a7f9aa
+ 8a040564302dc0ba57160172abef3d4f69cc7ca36ea67b6439959d441cd037e7
+ 34743ee37ae9e9076be558ac7c5f3f16a20d5928297bdd367be268301ea42c25
+ dd215d5c7a0e505be2d0b802f1bd8cf5fc50e0e2519488f440429ca7666d7bc0
+ 10557be7629e6bcc05e6161878b2cb069c236cd6e970c80142081f85b8c08600
 "
 
 skip_extraction="jawiki-20261001-pages-articles-multistream-index.txt.bz2"
@@ -84,6 +90,25 @@ pre_build() {
 	local dictdir="$wrksrc/mozc/src/data/dictionary_oss"
 	local jawiki_index="$XBPS_SRCDISTDIR/$pkgname-$version/jawiki-20261001-pages-articles-multistream-index.txt.bz2"
 	local file
+	local enabled
+	local -a dict_files=()
+
+	. "$FILESDIR/dictionaries.conf"
+
+	# Validate dictionary settings
+	for enabled in \
+		"$jawiki" "$neologd" "$personal_names" "$place_names" \
+		"$sudachidict" "$edict2" "$alt_cannadic" "$skk_jisyo"
+	do
+		case "$enabled" in
+			true|false) ;;
+			*)
+				echo "ERROR: Invalid dictionary setting: $enabled" >&2
+				return 1
+				;;
+		esac
+	done
+
 
 	[ -r "$jawiki_index" ] || {
 		echo "ERROR: Wikipedia index not readable: $jawiki_index" >&2
@@ -96,13 +121,40 @@ pre_build() {
 
 	: > "$wrksrc_ut"
 
-	for file in \
-		"$wrksrc"/mozcdic-ut-jawiki-*/mozcdic-ut-jawiki.txt.bz2 \
-		"$wrksrc"/mozcdic-ut-neologd-*/mozcdic-ut-neologd.txt.bz2 \
-		"$wrksrc"/mozcdic-ut-personal-names-*/mozcdic-ut-personal-names.txt.bz2 \
-		"$wrksrc"/mozcdic-ut-place-names-*/mozcdic-ut-place-names.txt.bz2 \
-		"$wrksrc"/mozcdic-ut-sudachidict-*/mozcdic-ut-sudachidict.txt.bz2
-	do
+	[ "$jawiki" = true ] &&
+		dict_files+=( "$wrksrc"/mozcdic-ut-jawiki-*/mozcdic-ut-jawiki.txt.bz2 )
+
+	[ "$neologd" = true ] &&
+		dict_files+=( "$wrksrc"/mozcdic-ut-neologd-*/mozcdic-ut-neologd.txt.bz2 )
+
+	[ "$personal_names" = true ] &&
+		dict_files+=( "$wrksrc"/mozcdic-ut-personal-names-*/mozcdic-ut-personal-names.txt.bz2 )
+
+	[ "$place_names" = true ] &&
+		dict_files+=( "$wrksrc"/mozcdic-ut-place-names-*/mozcdic-ut-place-names.txt.bz2 )
+
+	[ "$sudachidict" = true ] &&
+		dict_files+=( "$wrksrc"/mozcdic-ut-sudachidict-*/mozcdic-ut-sudachidict.txt.bz2 )
+
+	[ "$edict2" = true ] &&
+		dict_files+=( "$wrksrc"/mozcdic-ut-edict2-*/mozcdic-ut-edict2.txt.bz2 )
+
+	[ "$alt_cannadic" = true ] &&
+		dict_files+=( "$wrksrc"/mozcdic-ut-alt-cannadic-*/mozcdic-ut-alt-cannadic.txt.bz2 )
+
+	[ "$skk_jisyo" = true ] &&
+		dict_files+=( "$wrksrc"/mozcdic-ut-skk-jisyo-*/mozcdic-ut-skk-jisyo.txt.bz2 )
+
+	[ "${#dict_files[@]}" -gt 0 ] || {
+		echo "ERROR: No dictionaries selected." >&2
+		return 1
+	}
+
+	for file in "${dict_files[@]}"; do
+		[ -f "$file" ] || {
+			echo "ERROR: Dictionary file not found: $file" >&2
+			return 1
+		}
 		bzcat "$file" >> "$wrksrc_ut" || return 1
 	done
 

@@ -117,21 +117,52 @@ sudo xbps-install --repository=hostdir/binpkgs \
 - Verify that the build completes successfully before installing the packages.
 - Mozc-UT conflicts with the standard Mozc packages. Remove existing packages before installation.
 
+## Dictionary selection
+
+The dictionaries integrated into Mozc-UT can be selected in `srcpkgs/mozc-ut/files/dictionaries.conf`.
+
+Set each dictionary to `true` or `false`:
+
+- `true`: Enable the dictionary
+- `false`: Disable the dictionary
+
+For example, to disable `jawiki` and `neologd`, use the following settings:
+
+```ini
+jawiki=false
+neologd=false
+personal_names=true
+place_names=true
+sudachidict=true
+edict2=true
+alt_cannadic=false
+skk_jisyo=false
+```
+
+After changing the settings, build Mozc-UT from the root directory of `void-packages`.
+
+```bash
+./xbps-src pkg mozc-ut
+```
+
+At least one dictionary must be enabled.
+
 ## Dictionary sources
 
-The following UT dictionary sources are currently integrated by the `template`.
+The following eight dictionary sources are currently supported.
 
-| Dictionary source | Description |
+| Setting | Dictionary source |
 |---|---|
-| jawiki | Dictionary derived from the Japanese Wikipedia |
-| neologd | mecab-ipadic-neologd |
-| personal | Personal names dictionary |
-| place | Place names dictionary |
-| sudachi | Sudachi dictionary |
+| `jawiki` | Dictionary derived from the Japanese Wikipedia |
+| `neologd` | mecab-ipadic-neologd |
+| `personal_names` | Personal names dictionary |
+| `place_names` | Place names dictionary |
+| `sudachidict` | Sudachi dictionary |
+| `edict2` | EDICT2 |
+| `alt_cannadic` | ALT-CANNADIC |
+| `skk_jisyo` | SKK-JISYO |
 
 For details about source locations, versions, licenses, and other information, see `NOTICE.md`.
-
-The dictionary composition may change in future updates.
 
 ## Maintenance Policy
 
@@ -183,3 +214,9 @@ After updating, verify that the build completes successfully again.
 This project includes code and dictionary data distributed under different licenses.
 
 Please respect the licenses and copyright notices applicable to each file and data source. See `NOTICE.md` and `LICENSES/` for details.
+
+## Changelog
+
+### 2026-11-21
+- Expanded dictionary support to eight sources.
+- Added dictionary enable/disable settings via `dictionaries.conf`.
