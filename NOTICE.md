@@ -19,6 +19,19 @@ The UT dictionaries are provided by their respective authors.
 
 The generated dictionary combines multiple dictionary sources. The original licensing terms of each source must be respected.
 
+The following dictionary sources are available for selection in this project:
+
+| Dictionary | License |
+|---|---|
+| jawiki | See the jawiki index section below |
+| neologd | See the original project |
+| personal_names | See the original project |
+| place_names | See the original project |
+| sudachidict | See the original project |
+| edict2 | License information not yet confirmed |
+| alt_cannadic | GPL-2.0 |
+| skk_jisyo | GPL-2.0-or-later |
+
 **Merge project:**
 https://github.com/utuhiro78/merge-ut-dictionaries
 
@@ -28,9 +41,7 @@ https://github.com/utuhiro78/merge-ut-dictionaries/blob/main/LICENSE
 The combined dictionary is generated locally during the package build.
 Pre-generated combined dictionaries are not distributed by this project.
 
-This follows the upstream project's distribution approach, in which
-individual dictionaries are provided separately and users generate
-the combined dictionary themselves.
+This follows the upstream project's distribution approach, in which individual dictionaries are provided separately and users generate the combined dictionary themselves.
 
 ## Dictionary processing
 
@@ -39,20 +50,29 @@ The dictionary merge process uses the following data:
 | Source | License / terms | Usage |
 |---|---|---|
 | UT dictionary sources | Various; see individual projects | Dictionary entries |
-| jawiki latest pages-articles multistream index | CC BY-SA | Word cost calculation |
+| jawiki pages-articles multistream index | See the jawiki index section below | Word cost calculation |
 | Mozc `dictionary*.txt` | Mixed | Duplicate word removal |
 | Mozc `id.def` | BSD-3-Clause | Dictionary ID updates |
 
 ### jawiki index
 
 Source:
-https://dumps.wikimedia.org/jawiki/latest/
+
+https://download.wikimedia.org/jawiki/20261001/jawiki-20261001-pages-articles-multistream-index.txt.bz2
 
 The index is used to calculate word costs during dictionary generation.
+
+The original textual content of Wikipedia articles is licensed under:
+
+- GNU Free Documentation License (GFDL)
+- Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+
+The applicability of these licenses to data extracted and used in dictionary generation, and to the resulting dictionary, has not yet been determined.
 
 ### Mozc dictionary data
 
 Source:
+
 https://github.com/google/mozc/tree/master/src/data/dictionary_oss
 
 Mozc dictionary files are used for duplicate word removal and ID updates.
