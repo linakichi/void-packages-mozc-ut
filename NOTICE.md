@@ -28,9 +28,12 @@ The following dictionary sources are available for selection in this project:
 | personal_names | See the original project |
 | place_names | See the original project |
 | sudachidict | See the original project |
-| edict2 | License information not yet confirmed |
+| edict2 |  CC BY-SA 4.0 |
 | alt_cannadic | GPL-2.0 |
 | skk_jisyo | GPL-2.0-or-later |
+
+**EDICT2 license:**
+https://www.edrdg.org/edrdg/licence.html
 
 **Merge project:**
 https://github.com/utuhiro78/merge-ut-dictionaries
